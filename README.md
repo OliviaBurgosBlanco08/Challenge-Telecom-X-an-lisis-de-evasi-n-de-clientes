@@ -1,168 +1,92 @@
-#  Telecom X – Análisis de Evasión de Clientes (Churn)
+ # Proyecto Telecom X – Análisis de Evasión de Clientes (Churn)
+
+Este repositorio contiene un análisis exploratorio y tratamiento de datos para detectar patrones asociados a la evasión de clientes (churn) en Telecom X. El objetivo es comprender qué variables influyen en la cancelación del servicio y construir una base sólida para futuros modelos predictivos.
 
 ---
 
-##  Propósito del análisis
+## 📁 Estructura del Proyecto
 
-Este proyecto está enfocando en explorar y entender la **evasión de clientes (churn)** para **Telecom X**, aprovechando variables clave como:
-
-- **MonthlyCharges** – cargo mensual del cliente  
-- **TotalCharges** – gasto total acumulado  
-- **Tenure** – meses de permanencia  
-- **Cantidad de servicios contratados**
-
-El objetivo es:
-- Identificar patrones numéricos vinculados con la evasión (por ejemplo, si cargos altos o tenencia baja aumentan el riesgo).  
-- Generar insights para diseñar estrategias efectivas de retención.  
-- Desarrollar un modelo predictivo simple (regresión logística) para priorizar clientes con mayor riesgo de churn.
-
----
-
-##  Estructura del proyecto
-
-TelecomX_Project/
+```
+📦 TelecomX_Churn
 │
-├── TelecomX_Data.json # Dataset en formato JSON (entrada principal)
-├── TelecomX_Notebook.ipynb # Notebook ejecutado en Google Colab
-├── README.md # Documentación del proyecto (este archivo)
-└── outputs/ # (Opcional) Carpeta para gráficos, reportes PDF, etc.
-
-
-
----
-
-##  Ejecución del Notebook en Colab
-
-Para reproducir el análisis:
-
-1. Abre el siguiente enlace en Google Colab:
-
-   [Abrir en Colab](https://colab.research.google.com/drive/1pvbcjLcKmtC4xuTw0NeBGO2J9Ssyz5Oq)
-
-2. Subir los archivos requeridos:
-   - `TelecomX_Data.json` (en el panel lateral de Colab).
-   - El propio notebook (`TelecomX_Notebook.ipynb`) si lo ejecutas desde tu Drive o local.
-
-3. Ejecuta cada celda secuencialmente:
-   - **Introducción**
-   - **Limpieza y Tratamiento de Datos**
-   - **Análisis Exploratorio (EDA)**
-   - **Conclusiones & Insights**
-   - **Recomendaciones**
-   - **Modelo Predictivo (Regresión Logística)**
-   - **Extra: Análisis de Correlación**
-
-4. Observa los gráficos y análisis generados.
-5. (Opcional) Exporta tu notebook como PDF: `Archivo → Imprimir → Guardar como PDF`.
+├── TelecomX_Data.json                # Datos originales descargados desde la API (formato JSON)
+├── notebook_analisis.ipynb           # Notebook principal con análisis, limpieza y visualización
+├── TelecomX_datos_limpios_es.csv     # Versión limpia y renombrada en español (uso exploratorio/reporte)
+├── TelecomX_modelo_escalado.csv      # Dataset totalmente numérico y estandarizado (listo para ML)
+├── README.md                         # Archivo de documentación (este archivo)
+```
 
 ---
 
-##  Ejemplos de gráficos e insights
+## 🎯 Propósito del Proyecto
 
-- **Distribución de MonthlyCharges por churn**  
-  *Insight:* Los clientes que cancelan tienden a tener cargos mensuales más elevados.
+Este análisis busca responder a la pregunta:
 
-- **Distribución de Tenure por churn**  
-  *Insight:* La mayoría de las cancelaciones ocurren en los primeros meses de permanencia.
+> ¿Qué características tienen los clientes que se dan de baja y cómo podemos disminuir la evasión?
 
-- **Boxplot y scatter plots ilustrativos**, comparando variables como Tenure vs MonthlyCharges coloreados por churn.
-
-- **Matriz de correlación**:
-  - Churn está negativamente correlacionado con Tenure.
-  - MonthlyCharges se relaciona positivamente con churn.
-  - TotalCharges está fuertemente ligado a Tenure.
-
-- **Modelo predictivo** (regresión logística): permite asignar una probabilidad de churn a cada cliente, facilitando un ranking de riesgo.
+Para ello se realizó:
+- Limpieza de datos
+- Transformación de columnas anidadas
+- Conversión de datos categóricos
+- Análisis estadístico y visual
+- Creación de métricas como *Cuentas Diarias*
+- Insights accionables para el área de retención
 
 ---
 
-##  Cómo está organizado el Notebook
+## 📊 Ejemplos de Insights Obtenidos
 
-| Sección                             | Descripción                                                  |
-|-------------------------------------|--------------------------------------------------------------|
-| Introducción                        | Objetivos, contexto y propósito del análisis                 |
-| Limpieza y Tratamiento              | Importación y limpieza de datos, mapeo de columnas           |
-| Análisis Exploratorio (EDA)         | Tablas descriptivas, histogramas y boxplots                  |
-| Conclusiones e Insights             | Observaciones clave basadas en análisis visual y descriptivo |
-| Recomendaciones                     | Estrategias sugeridas para retención de clientes             |
-| Modelo Predictivo (Logística)       | Modelo de regresión, métricas, ranking de probabilidad       |
-| Extra: Análisis de Correlación      | Matriz, correlaciones, análisis de número de servicios       |
+✔ Los clientes que abandonan el servicio tienen, en promedio, la **mitad del tiempo de permanencia** en comparación con los clientes que se quedan.
+
+✔ Los clientes con **contrato mensual (Month-to-month)** muestran una tasa mucho mayor de evasión que aquellos con contratos anuales.
+
+✔ El **método de pago Electronic Check** tiene niveles significativamente más altos de churn.
+
+✔ Variables numéricas como **Facturación Mensual** o **Cuentas Diarias** son más altas en clientes que cancelan, lo que puede indicar percepción de alto costo.
 
 ---
 
-##  Principales insights
+## 📉 Ejemplo de Visualización
 
-- **Cargos mensuales altos** aumentan el riesgo de evasión.  
-- **Gasto total bajo** sugiere deserción temprana.  
-- **Tenure bajo** implica mayor vulnerabilidad al churn.  
-- Modelo predictivo ayuda a identificar clientes con alto riesgo de cancelación.
+```
+# Distribución de Evasión
+plt.figure(figsize=(5,4))
+sns.countplot(x='Evasion', data=df_es)
+plt.title('Clientes Evadidos vs No Evadidos')
+```
 
 ---
 
-##  Requisitos (Opcional)
+## 🛠 Cómo ejecutar el proyecto
 
-Si prefieres ejecutar el notebook localmente, aquí van los requisitos básicos:
+1. Clona este repositorio o descarga los archivos.
+2. Abre el notebook `notebook_analisis.ipynb` con Jupyter Notebook o Google Colab.
+3. Asegúrate de instalar las dependencias necesarias:
 
-```text
-pandas
-numpy
-matplotlib
-scikit-learn
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn
+```
 
-Puedes instalarlos con:
-pip install pandas numpy matplotlib scikit-learn
+4. Ejecuta las celdas del notebook en orden. Puedes modificar los gráficos o filtros según tus necesidades.
+5. Los datasets procesados (`TelecomX_datos_limpios_es.csv` y `TelecomX_modelo_escalado.csv`) estarán disponibles en la misma carpeta al finalizar la ejecución del notebook.
 
-pandas==2.2.2
-numpy==1.26.4
-matplotlib==3.9.2
-scikit-learn==1.5.1
+---
 
-ómo usarlo
+## ✅ Próximos Pasos (Sugerido)
 
-Guarda este contenido en un archivo llamado requirements.txt.
+- Entrenar modelos predictivos de churn (Logistic Regression, RandomForest, XGBoost)
+- Construir un dashboard con Power BI o Tableau
+- Generar alertas de posibles clientes en riesgo
 
-Si alguien quiere ejecutar tu notebook en local (no en Colab), puede instalar todas las librerías con:
+---
 
-pip install -r requirements.txt
+## 🙌 Contribución
 
-requirements.txt
+Este proyecto fue desarrollado como desafío de análisis de datos de Telecom X para identificar patrones de retención de clientes. ¡Siéntete libre de contribuir o sugerir mejoras!
 
-# Librerías base de análisis de datos
-pandas==2.2.2
-numpy==1.26.4
+---
 
-# Visualización
-matplotlib==3.9.2
-seaborn==0.13.2
+## © Autor
 
-# Machine Learning
-scikit-learn==1.5.1
-
-# Entorno Jupyter
-jupyter==1.0.0
-notebook==7.2.2
-ipykernel==6.29.5
-
-# Extras útiles
-scipy==1.14.1
-
-
-
-Cómo usarlo
-
-Guarda este contenido en un archivo llamado requirements.txt.
-
-Para instalar todo en tu entorno local:
-
-pip install -r requirements.txt
-
-
-Luego puedes abrir Jupyter Notebook con:
-
-jupyter notebook
-
-Con esto el proyecto queda 100% portable:
-
-Puedes correrlo en Google Colab (sin instalar nada).
-
-Puedes correrlo en local (instalando dependencias con este requirements.txt).
+Realizado por: *Olivia Burgos*
+Fecha: 2025
